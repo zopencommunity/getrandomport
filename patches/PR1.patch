@@ -1,0 +1,30 @@
+diff --git a/src/lib.rs b/src/lib.rs
+index 4d2e4ea..0414b89 100644
+--- a/src/lib.rs
++++ b/src/lib.rs
+@@ -235,7 +235,7 @@ pub use crate::error::Error;
+ // The function MUST NOT ever write uninitialized bytes into `dest`,
+ // regardless of what value it returns.
+ cfg_if! {
+-    if #[cfg(any(target_os = "haiku", target_os = "redox", target_os = "nto", target_os = "aix"))] {
++    if #[cfg(any(target_os = "haiku", target_os = "redox", target_os = "nto", target_os = "aix", target_os = "zos"))] {
+         mod util_libc;
+         #[path = "use_file.rs"] mod imp;
+     } else if #[cfg(any(
+diff --git a/src/util_libc.rs b/src/util_libc.rs
+index f488b41..1417c96 100644
+--- a/src/util_libc.rs
++++ b/src/util_libc.rs
+@@ -29,6 +29,12 @@ cfg_if! {
+         use __errno as errno_location;
+     } else if #[cfg(target_os = "aix")] {
+         use libc::_Errno as errno_location;
++    } else if #[cfg(target_os = "zos")] {
++        // z/OS LE: extern int *__errno(void); (see /usr/include/errno.h)
++        extern "C" {
++            fn __errno() -> *mut libc::c_int;
++        }
++        use __errno as errno_location;
+     }
+ }
+ 
