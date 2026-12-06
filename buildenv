@@ -1,4 +1,4 @@
-# bump: getrandom-version /GETRANDOM_VERSION="(.*)"/ https://github.com/|*
+# bump: getrandom-version /GETRANDOM_VERSION="(.*)"/ https://github.com/rust-random/getrandom.git|*
 GETRANDOM_VERSION="0.2.17"
 
 #
