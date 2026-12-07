@@ -1,5 +1,5 @@
 # bump: getrandom-version /GETRANDOM_VERSION="(.*)"/ https://github.com/rust-random/getrandom.git|*
-GETRANDOM_VERSION="0.4.3"
+GETRANDOM_VERSION="0.4.4"
 
 #
 # --- getrandom: z/OS-patched Rust crate source port (LOP cross-compile verified) ---
